@@ -1,0 +1,11 @@
+{
+  "name": "MindVerse — Train Your Thinking",
+  "short_name": "MindVerse",
+  "description": "A playful brain-training adventure in maths, memory, logic and creative design.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0d1c",
+  "theme_color": "#101126",
+  "icons": []
+}
