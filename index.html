@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101126"><meta name="description" content="MindVerse is a playful brain-training adventure in maths, memory, logic and creative design.">
+<link rel="manifest" href="manifest.webmanifest"><title>MindVerse — Train Your Thinking</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0d1c;--panel:#17192d;--panel2:#20233b;--ink:#f4f3ff;--muted:#a8abc7;--purple:#9b83ff;--cyan:#5eead4;--pink:#ff83c5;--line:#343653}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#29204c 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.wrap{width:min(1000px,100% - 28px);margin:auto;padding:24px 0 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;gap:11px;align-items:center;font-weight:850;font-size:1.35rem;letter-spacing:.2px}.logo{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--pink));font-size:25px}.pill{border:1px solid var(--line);background:#191a30;border-radius:999px;padding:8px 13px;color:var(--muted);font-size:.88rem}
+.hero{padding:28px;border:1px solid #393356;border-radius:25px;background:linear-gradient(125deg,#252043,#17192d 70%);margin-bottom:22px}.eyebrow{color:var(--cyan);font-size:.78rem;letter-spacing:1.8px;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.05;margin:10px 0}.hero p{color:var(--muted);max-width:600px;margin:0 0 20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{background:#11132699;border:1px solid #383653;border-radius:15px;padding:12px}.stat strong{display:block;font-size:1.45rem}.stat span{font-size:.78rem;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:25px 0 12px}.section-head h2{margin:0;font-size:1.2rem}.section-head small{color:var(--muted)}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mode{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:17px;text-align:left;color:var(--ink);transition:.18s}.mode:hover{transform:translateY(-2px);border-color:var(--purple);background:var(--panel2)}.mode .emoji{font-size:1.8rem}.mode strong{display:block;margin:5px 0 2px}.mode small{color:var(--muted)}
+.primary,.secondary,.answer{border:0;border-radius:13px;padding:12px 17px;font-weight:750}.primary{background:linear-gradient(100deg,var(--purple),#c18cff);color:#171329}.secondary{background:#292b46;color:var(--ink);border:1px solid var(--line)}.answer{background:#242640;color:var(--ink);border:1px solid #414563;text-align:left;width:100%;margin:5px 0}.answer:hover{border-color:var(--cyan)}.answer:disabled{cursor:default;opacity:.8}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.game{display:none;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:18px}.game.active{display:block}.game-top{display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem}.bar{height:7px;border-radius:9px;background:#30324c;margin:12px 0 22px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));width:0;transition:width .2s}.question{font-size:clamp(1.25rem,4vw,1.8rem);font-weight:800;margin:15px 0}.feedback{min-height:30px;color:var(--cyan);font-weight:700;margin:12px 0}.input-answer{width:100%;background:#101225;border:1px solid var(--line);color:var(--ink);padding:14px;border-radius:12px;font-size:1.1rem;margin:8px 0}.hidden{display:none!important}.footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:30px}.toast{color:var(--cyan);font-size:.9rem}
+@media(min-width:700px){.modes{grid-template-columns:repeat(4,minmax(0,1fr))}.mode{min-height:160px}.hero{padding:38px}.wrap{padding-top:32px}}
+@media(max-width:420px){.stats{gap:6px}.stat{padding:9px}.answers{grid-template-columns:1fr}.hero{padding:22px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">🧠</div><span>MindVerse</span></div><div class="pill">BETA · Build your brain</div></header>
+<section class="hero"><div class="eyebrow">Think · Create · Discover</div><h1>Your mind is<br>your superpower.</h1><p>Play quick challenges that put your maths, memory, logic and imagination to work. Learn from every attempt and beat your personal best.</p><button class="primary" id="startBtn">Start a challenge ↗</button><div class="stats"><div class="stat"><strong id="points">0</strong><span> TOTAL POINTS</span></div><div class="stat"><strong id="played">0</strong><span> CHALLENGES</span></div><div class="stat"><strong id="streak">0</strong><span> BEST STREAK</span></div></div></section>
+<div class="section-head"><h2>Choose your training</h2><small>One challenge at a time</small></div>
+<section class="modes">
+<button class="mode" data-mode="math"><span class="emoji">➗</span><strong>Maths Lab</strong><small>Numbers, patterns and quick calculations</small></button>
+<button class="mode" data-mode="logic"><span class="emoji">🔍</span><strong>Logic Quest</strong><small>Spot rules and solve tricky problems</small></button>
+<button class="mode" data-mode="memory"><span class="emoji">🧩</span><strong>Memory Orbit</strong><small>Remember sequences and sharpen recall</small></button>
+<button class="mode" data-mode="creative"><span class="emoji">🎨</span><strong>Design Studio</strong><small>Imagine useful ideas for real people</small></button>
+</section>
+<section class="game" id="game" aria-live="polite"><div class="game-top"><span id="modeName">Challenge</span><span id="progress">1 / 5</span></div><div class="bar"><span id="bar"></span></div><div id="prompt" class="question"></div><div id="choices" class="answers"></div><input id="freeAnswer" class="input-answer hidden" autocomplete="off" placeholder="Type your answer"><div id="feedback" class="feedback"></div><button id="submit" class="primary hidden">Submit answer</button><button id="next" class="primary hidden">Next challenge →</button><button id="close" class="secondary">Back to training</button></section>
+<div class="section-head"><h2>Your mission</h2></div><p style="color:var(--muted)">Small daily practice can help you build confidence, flexible thinking and problem-solving habits. Your score tracks game progress; it is not an IQ test or a medical measure of intelligence.</p>
+<footer class="footer">MindVerse · Made for curious minds everywhere ✨</footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let score=Number(localStorage.mvScore||0),played=Number(localStorage.mvPlayed||0),streak=Number(localStorage.mvStreak||0),best=Number(localStorage.mvBest||0),mode="",round=0,correct=0,questions=[],locked=false;
+const sets={
+math:[
+()=>{let a=rand(8,24),b=rand(3,12);return mc("What is "+a+" × "+b+"?",a*b,[a*b,a+b,a*b+ a,a*b-b])},
+()=>{let a=rand(30,80);return mc("What is "+a+"% of 100?",a,[a,a/10,a+10,a-10])},
+()=>{let a=rand(2,9),b=rand(2,9);return mc("Solve: "+a+"² + "+b,a*a+b,[a*a+b,a*a*b,a+b*a, a*a-b])},
+()=>{let a=rand(4,15);return mc("Complete the sequence: "+a+", "+(a+3)+", "+(a+6)+", ?",a+9,[a+9,a+8,a+12,a+6])},
+()=>{let a=rand(5,18),b=rand(2,5);return mc("If "+a+" × "+b+" = "+(a*b)+", what is "+(a*b)+" ÷ "+b+"?",a,[a,a+b,a*b,b])}
+],
+logic:[
+()=>mc("All Zorbs are blue. This object is a Zorb. What must be true?","It is blue",["It is blue","It is red","It can fly","It is large"]),
+()=>mc("Which one does not belong?","Triangle",["Triangle","Square","Circle","Cube"]),
+()=>mc("A clock shows 3:00. What is the angle between its hands?","90°",["90°","45°","180°","60°"]),
+()=>mc("If today is Tuesday, what day is it in 10 days?","Friday",["Friday","Thursday","Saturday","Sunday"]),
+()=>mc("Find the next number: 2, 6, 18, 54, ?",162,[162,108,72,216])
+],
+memory:[
+()=>{let seq=Array.from({length:4},()=>rand(1,9));return {q:"Memorise this sequence: "+seq.join(" · ")+" — then type it from memory.",answer:seq.join(""),type:"free",display:seq.join(" · ")}},
+()=>{let seq=Array.from({length:5},()=>["🔵","🟣","🟢","🟡","🔴"][rand(0,4)]);return {q:"Remember the colour order, then type the first letter of each colour.",answer:seq.map(x=>({"🔵":"B","🟣":"P","🟢":"G","🟡":"Y","🔴":"R"}[x])).join(""),type:"free",display:seq.join("  ")}},
+()=>{let seq=Array.from({length:4},()=>rand(1,9));return {q:"Remember these numbers and enter them in reverse order.",answer:seq.slice().reverse().join(""),type:"free",display:seq.join(" · ")}},
+()=>mc("Which pair did you see in the sequence? 4 · 8 · 2 · 9","8 and 2",["8 and 2","4 and 9","2 and 4","8 and 9"]),
+()=>mc("How many letters are in the word MINDVERSE?",9,["9","8","10","7"])}
+],
+creative:[
+()=>({q:"A community has no clean drinking water nearby. Which design is the most useful first idea?",answer:"A simple water filter with safe testing",type:"choice",choices:["A simple water filter with safe testing","A brighter phone case","A faster toy car","A decorative poster"]}),
+()=>({q:"You are designing a school bag for rainy days. What feature solves the problem best?",answer:"Waterproof material and covered zips",type:"choice",choices:["Waterproof material and covered zips","More shiny stickers","A louder colour","A smaller handle"]}),
+()=>({q:"A person with one free hand needs to open a door. What could help?",answer:"A hands-free door opener",type:"choice",choices:["A hands-free door opener","A heavier door","A higher handle","A slippery floor"]}),
+()=>({q:"Your class wastes paper. Which idea could reduce waste?",answer:"Use both sides and recycle paper",type:"choice",choices:["Use both sides and recycle paper","Print every page twice","Throw scraps away","Use larger fonts for everything"]}),
+()=>({q:"A street gets dark at night. Which solution is practical and energy-aware?",answer:"Solar-powered street lights",type:"choice",choices:["Solar-powered street lights","Paint the road blue","Turn off all lights","Add more traffic"]})]
+};
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function mc(q,ans,opts){let a=String(ans),arr=[...new Set(opts.map(String))];while(arr.length<4)arr.push(String(rand(1,99)));return {q,answer:a,type:"choice",choices:shuffle(arr)}}
+function shuffle(a){return a.sort(()=>Math.random()-.5)}
+function update(){ $("points").textContent=score;$("played").textContent=played;$("streak").textContent=best;localStorage.mvScore=score;localStorage.mvPlayed=played;localStorage.mvStreak=streak;localStorage.mvBest=best}
+function begin(m){mode=m;round=0;correct=0;questions=Array.from({length:5},()=>sets[m][rand(0,sets[m].length-1)]());$("game").classList.add("active");$("game").scrollIntoView({behavior:"smooth",block:"start"});$("modeName").textContent=({math:"➗ Maths Lab",logic:"🔍 Logic Quest",memory:"🧩 Memory Orbit",creative:"🎨 Design Studio"})[m];show()}
+function show(){locked=false;let q=questions[round];$("progress").textContent=(round+1)+" / 5";$("bar").style.width=(round/5*100)+"%";$("prompt").textContent=q.q;$("feedback").textContent="";$("choices").innerHTML="";$("next").classList.add("hidden");$("submit").classList.add("hidden");$("freeAnswer").classList.toggle("hidden",q.type!=="free");$("freeAnswer").value="";
+if(q.type==="free"){$("prompt").textContent=q.display+"\n\n"+q.q;$("freeAnswer").focus()}else{(q.choices||[]).forEach(c=>{let b=document.createElement("button");b.className="answer";b.textContent=c;b.onclick=()=>choose(c);$("choices").append(b)})}}
+function choose(v){if(locked)return;check(v)}
+function check(v){locked=true;let q=questions[round],ok=String(v).trim().toLowerCase()===String(q.answer).trim().toLowerCase();if(ok){correct++;score+=10;streak++;best=Math.max(best,streak);$("feedback").textContent="✓ Correct! +10 points"}else{streak=0;$("feedback").textContent="Not quite. Answer: "+q.answer}played++;update();$("choices").querySelectorAll("button").forEach(b=>b.disabled=true);$("submit").classList.add("hidden");$("next").classList.remove("hidden");$("next").textContent=round===4?"See results":"Next challenge →"}
+$("submit").onclick=()=>check($("freeAnswer").value);
+$("next").onclick=()=>{if(round<4){round++;show()}else{ $("prompt").textContent="Challenge complete! You got "+correct+" out of 5 correct."; $("choices").innerHTML="";$("feedback").textContent="You earned "+(correct*10)+" points. Keep practising!";$("bar").style.width="100%";$("next").textContent="Play again";$("next").onclick=()=>begin(mode);}};
+$("close").onclick=()=>{$("game").classList.remove("active");$("startBtn").scrollIntoView({behavior:"smooth",block:"center"})};
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>begin(b.dataset.mode)));
+$("startBtn").onclick=()=>begin(["math","logic","memory","creative"][rand(0,3)]);
+update();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+})();
+</script></body></html>
